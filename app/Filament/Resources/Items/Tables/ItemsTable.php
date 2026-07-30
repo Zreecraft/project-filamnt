@@ -30,7 +30,7 @@ class ItemsTable
                     ->weight('bold'),
                 TextColumn::make('price')
                     ->label('Harga')
-                    ->money('IDR')
+                    ->money('RP.')
                     ->sortable(),
                 TextColumn::make('stock')
                     ->label('Stok')

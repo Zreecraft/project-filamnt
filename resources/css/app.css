@@ -1,9 +1,48 @@
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/filament/filament/resources/**/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.pos-layout {
+    display: grid !important;
+    grid-template-columns: 1fr 1.6fr !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+}
+
+.pos-left {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+}
+
+.pos-left > .fi-sc-section {
+    flex: 1 1 0 !important;
+}
+
+.pos-right {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.pos-right > .fi-section {
+    flex: 1 1 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.pos-right > .fi-section > .fi-section-content {
+    flex: 1 1 0 !important;
+}
+
+@media (max-width: 1024px) {
+    .pos-layout {
+        grid-template-columns: 1fr !important;
+    }
 }

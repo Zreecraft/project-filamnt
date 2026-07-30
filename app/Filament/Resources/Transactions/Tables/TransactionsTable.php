@@ -27,14 +27,38 @@ class TransactionsTable
                     ->label('Tanggal')
                     ->dateTime('d M Y H:i')
                     ->sortable(),
+                TextColumn::make('item_count')
+                    ->label('Item')
+                    ->state(fn ($record): int => $record->transactionDetails()->count())
+                    ->badge()
+                    ->color('info'),
                 TextColumn::make('total')
                     ->label('Total')
                     ->money('IDR')
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold'),
                 TextColumn::make('pay_total')
                     ->label('Bayar')
                     ->money('IDR')
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold'),
+                TextColumn::make('kembalian')
+                    ->label('Kembali')
+                    ->money('IDR')
+                    ->state(fn ($record): int => $record->pay_total - $record->total)
+                    ->weight('bold')
+                    ->color(fn ($record): string => $record->pay_total > $record->total ? 'success' : 'gray'),
+                TextColumn::make('status_pembayaran')
+                    ->label('Status')
+                    ->badge()
+                    ->state(fn ($record): string => match (true) {
+                        $record->pay_total < $record->total => 'kurang',
+                        default => 'lunas',
+                    })
+                    ->color(fn (string $state): string => match ($state) {
+                        'kurang' => 'danger',
+                        default => 'success',
+                    }),
                 TextColumn::make('created_at')
                     ->label('Dibuat')
                     ->dateTime('d M Y H:i')
