@@ -62,9 +62,11 @@ class TransactionForm
                                             ->prefix('Rp')
                                             ->placeholder('Masukkan jumlah bayar')
                                             ->live()
-                                            ->afterStateUpdatedJs(<<<'JS'
-                                                $wire.recalculateTotal()
-                                            JS),
+                                            ->afterStateUpdated(function (Get $get, Set $set, $state) {
+                                                $total = (int) ($get('total') ?? 0);
+                                                $pay = (int) ($state ?? 0);
+                                                $set('change', $pay > 0 ? max(0, $pay - $total) : 0);
+                                            }),
                                         TextInput::make('change')
                                             ->label('Kembalian')
                                             ->disabled()

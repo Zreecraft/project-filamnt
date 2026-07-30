@@ -14,7 +14,16 @@ class CreateTransaction extends CreateRecord
     public function recalculateTotal(): void
     {
         $items = $this->data['transactionDetails'] ?? [];
-        $total = collect($items)->sum('subtotal');
+
+        if (! is_array($items)) {
+            return;
+        }
+
+        $total = 0;
+        foreach ($items as $item) {
+            $total += (int) ($item['subtotal'] ?? 0);
+        }
+
         $this->data['total'] = $total;
 
         $payTotal = (int) ($this->data['pay_total'] ?? 0);
@@ -36,7 +45,10 @@ class CreateTransaction extends CreateRecord
         $data = $this->data;
 
         $details = $data['transactionDetails'] ?? [];
-        $total = collect($details)->sum('subtotal');
+        $total = 0;
+        foreach ($details as $item) {
+            $total += (int) ($item['subtotal'] ?? 0);
+        }
         $payTotal = (int) ($data['pay_total'] ?? 0);
 
         if (empty($details) || $total <= 0) {
